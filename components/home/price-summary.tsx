@@ -1,3 +1,4 @@
+import { SetupFee } from "@/components/holiday";
 import { packages, scalesNote } from "@/lib/data/packages";
 
 export function PriceSummary() {
@@ -12,7 +13,7 @@ export function PriceSummary() {
               <h3>{pkg.name}</h3>
               <p>{pkg.tagline}</p>
               <strong>
-                ${pkg.setupFee} setup, then ${pkg.monthly}/mo
+                <SetupFee amount={pkg.setupFee} /> setup, then ${pkg.monthly}/mo
               </strong>
             </div>
           ))}

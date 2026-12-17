@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { Analytics } from "@vercel/analytics/next";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import { Figtree, Gabarito } from "next/font/google";
+import { HolidayBanner } from "@/components/holiday";
+import { holidayScript } from "@/lib/data/holiday";
 import { site } from "@/lib/data/site";
 import "./globals.css";
 
@@ -108,12 +110,14 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${gabarito.variable} ${figtree.variable}`}>
+    <html lang="en" className={`${gabarito.variable} ${figtree.variable}`} suppressHydrationWarning>
       <body>
+        <script dangerouslySetInnerHTML={{ __html: holidayScript }} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(ldJson) }}
         />
+        <HolidayBanner />
         {children}
         <Analytics />
         {gaId && <GoogleAnalytics gaId={gaId} />}

@@ -6,6 +6,7 @@ import { primaryNav, serviceNav } from "@/lib/data/nav";
 import { site } from "@/lib/data/site";
 import { AnalyticsEvent } from "@/lib/analytics";
 import { BrandLogo } from "@/components/brand-logo";
+import { HolidayLights } from "@/components/holiday";
 import { TrackedLink } from "@/components/ui/tracked-link";
 
 export function SiteNav() {
@@ -99,6 +100,7 @@ export function SiteNav() {
           </button>
         </div>
       </div>
+      <HolidayLights />
       {menuOpen && (
         <nav className="mobile-menu" id="mobile-menu" aria-label="Mobile">
           <ul>

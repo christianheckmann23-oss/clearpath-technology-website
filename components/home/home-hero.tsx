@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { HolidaySnow } from "@/components/holiday";
 import { TrackedLink } from "@/components/ui/tracked-link";
 import { site } from "@/lib/data/site";
 import { AnalyticsEvent } from "@/lib/analytics";
@@ -19,6 +20,7 @@ export function HomeHero() {
           </clipPath>
         </defs>
       </svg>
+      <HolidaySnow />
       <div className="container home-hero-grid">
         <div>
           <h1>Web design and marketing in Amherst, Ohio</h1>

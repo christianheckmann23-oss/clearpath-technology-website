@@ -4,6 +4,7 @@ import { ArrowRight, Check } from "lucide-react";
 import { SiteNav } from "@/components/site-nav";
 import { SiteFooter } from "@/components/site-footer";
 import { CtaSection } from "@/components/cta-section";
+import { SetupFee } from "@/components/holiday";
 import { ServiceHeroLight } from "@/components/service-hero-light";
 import { WorksWith } from "@/components/works-with";
 import { ServiceVisual } from "@/components/ui/service-visuals";
@@ -74,7 +75,7 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
                     <li key={pkg.slug}>
                       <a href="/packages">
                         <span>
-                          {pkg.name} <span className="service-sidebar-price">${pkg.setupFee} setup, ${pkg.monthly}/mo</span>
+                          {pkg.name} <span className="service-sidebar-price"><SetupFee amount={pkg.setupFee} /> setup, ${pkg.monthly}/mo</span>
                         </span>
                         <ArrowRight size={15} strokeWidth={2} aria-hidden="true" />
                       </a>

@@ -1,3 +1,4 @@
+import { SetupFee } from "@/components/holiday";
 import { packages, addOns, scalesNote } from "@/lib/data/packages";
 import { TrackedLink } from "@/components/ui/tracked-link";
 import { AnalyticsEvent } from "@/lib/analytics";
@@ -6,6 +7,9 @@ export function PackagesSection() {
   return (
     <section className="pricing-section">
       <div className="container">
+        <p className="holiday-note holiday-only">
+          Holiday special: 50% off setup fees through December 31, 2026. Monthly fees stay the same.
+        </p>
         <div className="pricing-grid">
           {packages.map((pkg) => (
             <div key={pkg.slug} className={`pricing-card${pkg.highlight ? " highlight" : ""}`}>
@@ -16,7 +20,7 @@ export function PackagesSection() {
               </div>
               <div className="pricing-card-body">
                 <div className="pricing-cost">
-                  <span className="setup">${pkg.setupFee}</span>
+                  <span className="setup"><SetupFee amount={pkg.setupFee} /></span>
                   <span className="monthly">setup, then ${pkg.monthly}/mo</span>
                 </div>
                 <ul className="pricing-included">

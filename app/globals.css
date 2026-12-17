@@ -1175,3 +1175,52 @@
     .feature-list { list-style: none; border-top: 1px solid var(--line-light); }
     .feature-list li { display: flex; gap: 14px; align-items: center; padding: 18px 0; border-bottom: 1px solid var(--line-light); font-size: 19px; font-weight: 500; color: var(--ink); }
     .feature-list svg { color: var(--blue); flex-shrink: 0; }
+
+    /* ── HOLIDAY OVERLAY (see lib/data/holiday.ts) ──
+       .holiday-over is added to <html> when the special ends. */
+    .holiday-over .holiday-only { display: none; }
+    .holiday-over .holiday-was { text-decoration: none; }
+
+    .holiday-banner { background: #0F5132; color: var(--white); text-align: center; font-size: 16px; line-height: 1.4; }
+    .holiday-banner p { max-width: 1240px; margin: 0 auto; padding: 10px 24px; }
+    .holiday-banner a { font-weight: 600; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
+    html:not(.holiday-over) .mobile-menu { max-height: calc(100dvh - 140px); }
+
+    .holiday-lights { position: absolute; top: 100%; left: 0; right: 0; height: 46px; z-index: -1; pointer-events: none; }
+    .holiday-lights, .holiday-lights span { background: url(/assets/holiday/lights.svg) 50% 0 repeat-x; }
+    .holiday-lights span { position: absolute; inset: 0; background-image: url(/assets/holiday/lights-glow-a.svg); }
+    .holiday-lights span + span { background-image: url(/assets/holiday/lights-glow-b.svg); }
+
+    .home-hero { position: relative; }
+    .home-hero-grid { position: relative; }
+    .holiday-snow { position: absolute; inset: 0; overflow: hidden; pointer-events: none; opacity: 0.6; }
+    .holiday-snow span { position: absolute; inset: -320px 0 0; background: url(/assets/holiday/snow.svg); }
+
+    html:not(.holiday-over) .holiday-was { font-size: 0.72em; font-weight: 500; color: #C8202A; text-decoration-thickness: 2px; }
+    html:not(.holiday-over) .service-sidebar-price .holiday-was { font-size: 1em; text-decoration-thickness: 1px; }
+    /* Santa hat resting on the top right corner of the last digit. */
+    .holiday-now { position: relative; display: inline-block; margin-right: 0.36em; }
+    .holiday-now::after {
+      content: "";
+      position: absolute;
+      top: -0.3em;
+      right: -0.52em;
+      width: 1em;
+      height: 0.81em;
+      background: url(/assets/holiday/santa-hat.svg) center / contain no-repeat;
+      transform: rotate(16deg);
+      pointer-events: none;
+    }
+    /* Too small to read as a hat at sidebar size. */
+    .service-sidebar-price .holiday-now { margin-right: 0; }
+    .service-sidebar-price .holiday-now::after { display: none; }
+    html:not(.holiday-over) .pricing-cost { flex-direction: column; gap: 0; }
+    .holiday-note { text-align: center; font-size: 18px; font-weight: 600; color: #0F5132; margin-bottom: 40px; }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .holiday-lights span { animation: holiday-twinkle 4s ease-in-out infinite; }
+      .holiday-lights span + span { animation-delay: -2s; }
+      .holiday-snow span { animation: holiday-snow 22s linear infinite; }
+    }
+    @keyframes holiday-twinkle { 0%, 45%, 100% { opacity: 1; } 70% { opacity: 0.15; } }
+    @keyframes holiday-snow { to { transform: translateY(320px); } }
