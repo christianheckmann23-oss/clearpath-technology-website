@@ -5,7 +5,7 @@ import { SiteNav } from "@/components/site-nav";
 import { SiteFooter } from "@/components/site-footer";
 import { CtaSection } from "@/components/cta-section";
 import { PageHero } from "@/components/page-hero";
-import { MetricValue } from "@/components/ui/motion-primitives";
+import { Check } from "lucide-react";
 import { getCaseStudyBySlug } from "@/lib/data/case-studies";
 
 const SLUG = "apex-strength-club";
@@ -13,7 +13,7 @@ const SLUG = "apex-strength-club";
 export const metadata: Metadata = {
   title: "Apex Strength Club Case Study | CirroFlow Technologies",
   description:
-    "How CirroFlow built a premium website and local search presence for Apex Strength Club, a 24/7 gym in Vermilion, OH — launch-ready before the doors open.",
+    "How CirroFlow built a premium website and local search presence for Apex Strength Club, a 24/7 gym in Vermilion, OH, before the doors opened.",
 };
 
 export default function ApexCaseStudyPage() {
@@ -26,7 +26,7 @@ export default function ApexCaseStudyPage() {
       <main id="main-content">
         <PageHero
           eyebrow="General Business Case Study"
-          title={<>Launch-ready <em>before the doors open.</em></>}
+          title={"Website and local SEO for a new gym"}
           lede={`${caseStudy.clientName}${caseStudy.clientLocation ? ` · ${caseStudy.clientLocation}` : ""}`}
           visual={
             caseStudy.cardImage ? (
@@ -65,15 +65,16 @@ export default function ApexCaseStudyPage() {
                 <p className="case-client-name" style={{ marginTop: "32px" }}>The Solution</p>
                 <p className="case-text">{caseStudy.solution}</p>
               </div>
-              <div className="case-metrics">
-                {caseStudy.metrics.map((metric, i) => (
-                  <div className="metric-box" key={metric.label}>
-                    <div className={`metric-big${i % 2 === 0 ? " blue" : ""}`}>
-                      <MetricValue value={metric.value} />
-                    </div>
-                    <div className="metric-desc">{metric.label}</div>
-                  </div>
-                ))}
+              <div>
+                <p className="case-client-name">What Was Delivered</p>
+                <ul className="feature-list" style={{ marginTop: 16 }}>
+                  {caseStudy.deliverables?.map((item) => (
+                    <li key={item}>
+                      <Check size={22} strokeWidth={2.5} aria-hidden="true" />
+                      {item}
+                    </li>
+                  ))}
+                </ul>
               </div>
             </div>
           </div>

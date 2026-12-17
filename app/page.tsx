@@ -1,33 +1,26 @@
 import { SiteNav } from "@/components/site-nav";
-import { HeroParallax } from "@/components/ui/hero-parallax";
-import { showcaseTiles } from "@/lib/data/showcase";
-import { MarqueeBar } from "@/components/marquee-bar";
-import { ServicesSection } from "@/components/services-section";
-import { CaseStudySection } from "@/components/case-study-section";
-import { SocialProofSection } from "@/components/social-proof-section";
-import { ProcessSection } from "@/components/process-section";
-import { WhySection } from "@/components/why-section";
+import { HomeHero } from "@/components/home/home-hero";
+import { RecentWork } from "@/components/home/recent-work";
+import { ServicesSection } from "@/components/home/services-list";
+import { HometownSection } from "@/components/home/hometown-section";
+import { FounderSection } from "@/components/founder-section";
+import { PriceSummary } from "@/components/home/price-summary";
 import { CtaSection } from "@/components/cta-section";
 import { SiteFooter } from "@/components/site-footer";
 
 export default function Home() {
   return (
     <>
-      <a className="skip-link" href="#main-content">Skip to main content</a>
-
       <SiteNav />
-
       <main id="main-content">
-        <HeroParallax tiles={showcaseTiles} />
-        <MarqueeBar />
+        <HomeHero />
+        <RecentWork overlap />
         <ServicesSection />
-        <CaseStudySection />
-        <SocialProofSection />
-        <ProcessSection />
-        <WhySection />
+        <HometownSection />
+        <FounderSection />
+        <PriceSummary />
         <CtaSection />
       </main>
-
       <SiteFooter />
     </>
   );

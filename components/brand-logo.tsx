@@ -1,12 +1,11 @@
 import Image from "next/image";
 
-/* Official CirroFlow Technologies horizontal logo (blue cloud-road mark +
-   wordmark). Source asset is a transparent PNG cropped from the brand file;
-   nav/footer CSS (.nav-logo img) controls the rendered height. */
-export function BrandLogo({ priority = false }: { priority?: boolean }) {
+/* Official CirroFlow horizontal logo. One-color versions of the source file
+   cirroflow-logo.png: brand blue by default, white with `onDark`. .nav-logo img sets the height. */
+export function BrandLogo({ priority = false, onDark = false }: { priority?: boolean; onDark?: boolean }) {
   return (
     <Image
-      src="/assets/cirroflow-logo.png"
+      src={onDark ? "/assets/cirroflow-logo-white.png" : "/assets/cirroflow-logo-blue.png"}
       alt="CirroFlow Technologies"
       width={234}
       height={56}

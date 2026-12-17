@@ -1,15 +1,18 @@
 import type { Metadata } from "next";
 import { Analytics } from "@vercel/analytics/next";
 import { GoogleAnalytics } from "@next/third-parties/google";
-import { ScrollProgress } from "@/components/ui/scroll-progress";
+import { Figtree, Gabarito } from "next/font/google";
 import { site } from "@/lib/data/site";
 import "./globals.css";
 
+const gabarito = Gabarito({ subsets: ["latin"], variable: "--font-gabarito", display: "swap" });
+const figtree = Figtree({ subsets: ["latin"], variable: "--font-figtree", display: "swap" });
+
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: "CirroFlow Technologies | Websites, AI Search & Automation for Small Business",
+  title: "Web Design & SEO in Amherst, Ohio | CirroFlow Technologies",
   description:
-    "CirroFlow builds websites, SEO, AI search optimization, AI call agents, and automation for small businesses — fixed packages, flat monthly pricing, no long-term contracts.",
+    "Websites, SEO, and call answering for local businesses in Amherst and Lorain County. Plans from $199 setup and $20/mo, no contracts.",
   robots: "index, follow, max-image-preview:large",
   authors: [{ name: site.legalName }],
   alternates: {
@@ -23,9 +26,9 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     siteName: site.name,
-    title: "CirroFlow Technologies | Websites, AI Search & Automation for Small Business",
+    title: "Web design and marketing, made in Amherst, Ohio | CirroFlow",
     description:
-      "Fixed packages for web design, SEO, AI search optimization, AI call agents, and automation — priced flat, scoped upfront.",
+      "Websites, SEO, and call answering for local businesses in Amherst and Lorain County. Plans from $199 setup and $20/mo, no contracts.",
     url: site.url,
     images: [
       {
@@ -37,12 +40,12 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "CirroFlow Technologies | Websites, AI Search & Automation",
-    description: "Fixed packages for web design, SEO, AI search optimization, AI call agents, and automation for small businesses.",
+    title: "Web design and marketing, made in Amherst, Ohio | CirroFlow",
+    description: "Websites, SEO, and call answering for local businesses in Amherst and Lorain County. Plans from $199 setup and $20/mo, no contracts.",
     images: [`${site.url}/assets/cirroflow-og.png`],
   },
   other: {
-    "theme-color": "#000000",
+    "theme-color": "#0045D7",
   },
 };
 
@@ -76,7 +79,14 @@ const ldJson = {
       image: `${site.url}/assets/cirroflow-og.png`,
       email: site.email,
       telephone: site.phoneHref.replace("tel:", ""),
-      areaServed: site.areaServed,
+      address: { "@type": "PostalAddress", addressLocality: site.city, addressRegion: site.region, addressCountry: "US" },
+      founder: { "@type": "Person", name: "Christian Heckmann" },
+      sameAs: [site.facebook],
+      areaServed: [
+        { "@type": "City", name: "Amherst, Ohio" },
+        ...site.counties.map((county) => ({ "@type": "AdministrativeArea", name: `${county} County, Ohio` })),
+        { "@type": "Country", name: "United States" },
+      ],
       priceRange: "$$",
       knowsAbout: [
         "Web Design",
@@ -98,13 +108,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" className={`${gabarito.variable} ${figtree.variable}`}>
       <body>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(ldJson) }}
         />
-        <ScrollProgress />
         {children}
         <Analytics />
         {gaId && <GoogleAnalytics gaId={gaId} />}

@@ -7,7 +7,8 @@ import { PageHero } from "@/components/page-hero";
 
 export const metadata: Metadata = {
   title: "About | CirroFlow Technologies",
-  description: "Why CirroFlow exists, how we work, and the founder's background in healthcare, IT managed services, and ERP implementation.",
+  description:
+    "CirroFlow Technologies is a web design and marketing company in Amherst, Ohio, founded by Christian Heckmann.",
 };
 
 export default function AboutPage() {
@@ -16,54 +17,42 @@ export default function AboutPage() {
       <SiteNav />
       <main id="main-content">
         <PageHero
-          eyebrow="About"
-          title={<>A partner who <em>builds</em>, not just advises.</>}
-          lede="CirroFlow Technologies is a boutique growth partner for small business owners. Websites, search visibility, and automation, built and delivered by people who actually roll up their sleeves and implement it."
+          title={"About CirroFlow Technologies"}
+          lede="A web design and marketing company in Amherst, Ohio, serving small businesses across Northeast Ohio."
+          photo={{
+            src: "/assets/photos/lorain-lighthouse.jpg",
+            alt: "Lorain Lighthouse on Lake Erie at sunset",
+            position: "60% 60%",
+          }}
         />
         <section className="about-section">
           <div className="container">
             <div className="about-grid">
               <div className="about-body">
                 <p>
-                  I grew up in Lorain, Ohio, and my path here wasn&apos;t a straight line. I started at Lorain
-                  County Community College, then transferred to Ohio University, where I finished a double major
-                  in Strategic Leadership &amp; Management and Business Analytics.
+                  CirroFlow Technologies builds websites, manages SEO, and sets up call answering and automation for
+                  small businesses.
                 </p>
                 <p>
-                  Before CirroFlow, I worked as a certified pharmacy technician, then moved into business
-                  development for an IT managed services company, and later worked as an ERP implementation
-                  consultant, helping businesses stand up the systems that actually run their day-to-day
-                  operations. Healthcare, IT sales, enterprise software: three very different rooms, but the same
-                  problem kept showing up in every single one. Small business owners were running on tools nobody
-                  built for them, set up years ago by someone who&apos;s long gone.
+                  Founder Christian Heckmann grew up in Lorain, attended Lorain County Community College, and graduated
+                  from Ohio University with a double major in Strategic Leadership &amp; Management and Business
+                  Analytics.
                 </p>
                 <p>
-                  That&apos;s why I started CirroFlow with home services and contractor businesses: window,
-                  roofing, and companies just like them that live or die on how fast they respond to a lead. It&apos;s
-                  still where a lot of my work lives today, and I take that responsibility seriously. Your next
-                  lead shouldn&apos;t slip through the cracks because your website or follow-up couldn&apos;t
-                  keep up.
+                  Before CirroFlow, Christian was a healthcare consultant in Chicago, helping hospitals implement new IT
+                  systems such as Workday. Christian also helped public sector finance teams, including school
+                  districts, implement auditing software that helps prevent fraud. Earlier roles include business
+                  development for an IT company and work as a certified pharmacy technician.
                 </p>
                 <p>
-                  It&apos;s also why I&apos;m so driven on AI. We&apos;re still early in the adoption curve. Most
-                  small business owners have heard about AI, maybe messed around with a chatbot, but haven&apos;t
-                  actually put it to work inside their business yet. That&apos;s the gap I built CirroFlow to
-                  close: bringing you the same AI capabilities that larger companies are quietly rolling out
-                  in-house, without you needing an IT department of your own to make it happen. That&apos;s the
-                  mission in one sentence: put the technology big companies take for granted — a great website,
-                  AI search visibility, automation that answers every call — within reach of every small
-                  business, at a fixed price you can see up front.
-                </p>
-                <p>
-                  However your business generates leads today, whether it&apos;s a website that just sits there,
-                  a phone that goes unanswered, or a follow-up that happens whenever someone gets around to it,
-                  that&apos;s the problem I&apos;m here to fix. You built your business. Let me help you grow it.
+                  CirroFlow also helps owners put AI to practical use, such as answering calls and following up on
+                  quotes, without needing an IT department.
                 </p>
               </div>
               <div className="about-side">
                 <div className="founder-photo-frame">
                   <Image
-                    src="/assets/founder-photo.jpg"
+                    src="/assets/founder-portrait.jpg"
                     alt="Christian Heckmann, founder of CirroFlow Technologies"
                     fill
                     sizes="(max-width: 900px) 100vw, 360px"
@@ -74,16 +63,16 @@ export default function AboutPage() {
                   <span className="founder-name">Christian Heckmann</span>
                   <span className="founder-title">Founder, CirroFlow Technologies</span>
                 </div>
-                <div className="about-fact-box">
-                  <h4>How We Work</h4>
-                  <ul>
-                    <li>Fixed packages, not hourly billing</li>
-                    <li>Month-to-month, no lock-in contracts</li>
-                    <li>You own your Google Business Profile and analytics</li>
-                    <li>Larger projects scoped and quoted individually</li>
-                  </ul>
-                </div>
               </div>
+            </div>
+            <div className="about-facts">
+              <h2>How projects work</h2>
+              <ul>
+                <li>Fixed packages, not hourly billing</li>
+                <li>Month-to-month billing, no long-term contract</li>
+                <li>You own your Google Business Profile and analytics</li>
+                <li>Larger projects scoped and quoted individually</li>
+              </ul>
             </div>
           </div>
         </section>

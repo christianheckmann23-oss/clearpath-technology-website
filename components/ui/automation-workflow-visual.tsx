@@ -1,13 +1,4 @@
-"use client";
-
-import { motion, useReducedMotion } from "motion/react";
 import { FileText, Sparkles, Mail, Database, Clock, Bell, CheckCircle2 } from "lucide-react";
-import { SPRING_SOFT } from "@/lib/motion-variants";
-
-const seq = {
-  container: { hidden: {}, visible: { transition: { staggerChildren: 0.28, delayChildren: 0.3 } } },
-  item: { hidden: { opacity: 0, y: 12, scale: 0.97 }, visible: { opacity: 1, y: 0, scale: 1, transition: SPRING_SOFT } },
-};
 
 function Node({
   icon: Icon,
@@ -21,7 +12,7 @@ function Node({
   status?: "Completed" | "Scheduled";
 }) {
   return (
-    <motion.div className="wf-node" variants={seq.item}>
+    <div className="wf-node sv-enter">
       <div className="wf-node-icon">
         <Icon size={18} strokeWidth={2} aria-hidden="true" />
       </div>
@@ -33,7 +24,7 @@ function Node({
           {status}
         </div>
       </div>
-    </motion.div>
+    </div>
   );
 }
 
@@ -44,17 +35,11 @@ function Node({
  * specific fabricated client run.
  */
 export function AutomationWorkflowVisual() {
-  const reduce = useReducedMotion();
   return (
-    <motion.div
-      className="wf-card"
-      variants={reduce ? undefined : seq.container}
-      initial={reduce ? undefined : "hidden"}
-      animate={reduce ? undefined : "visible"}
-    >
-      <motion.div className="wf-live-badge" variants={seq.item}>
+    <div className="wf-card">
+      <div className="wf-live-badge sv-enter">
         <span className="wf-live-dot" /> Live Automation
-      </motion.div>
+      </div>
 
       <Node icon={FileText} title="Form Submitted" sub="New quote request" />
       <div className="wf-connector" aria-hidden="true" />
@@ -83,10 +68,10 @@ export function AutomationWorkflowVisual() {
 
       <Node icon={Bell} title="Owner Notified" sub="Email + SMS alert" />
 
-      <motion.div className="wf-complete-badge" variants={seq.item}>
+      <div className="wf-complete-badge sv-enter">
         <span className="wf-complete-num">100%</span>
         Tasks automated
-      </motion.div>
-    </motion.div>
+      </div>
+    </div>
   );
 }

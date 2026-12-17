@@ -1,10 +1,6 @@
-"use client";
-
 import type { ReactNode } from "react";
-import { motion, useReducedMotion } from "motion/react";
 import { Search, Sparkles, PhoneCall, Workflow, ShieldCheck } from "lucide-react";
 import { DeviceShowcase } from "@/components/ui/device-showcase";
-import { SPRING_SOFT } from "@/lib/motion-variants";
 
 function SvHeader({ icon: Icon, label }: { icon: typeof Search; label: string }) {
   return (
@@ -17,40 +13,16 @@ function SvHeader({ icon: Icon, label }: { icon: typeof Search; label: string })
 
 /**
  * Illustrative product-UI cards for service page heroes — honest, generic
- * "Your Business" examples, never fabricated client results. Each card
- * choreographs its internal rows in sequence (transcript bubbles land like
- * a live conversation, pipeline steps light up in order).
+ * "Your Business" examples, never fabricated client results. Rows fade in with
+ * CSS (.sv-enter), so the content is there without JavaScript.
  */
 
-const seq = {
-  container: {
-    hidden: {},
-    visible: { transition: { staggerChildren: 0.35, delayChildren: 0.4 } },
-  },
-  item: {
-    hidden: { opacity: 0, y: 14, scale: 0.97 },
-    visible: { opacity: 1, y: 0, scale: 1, transition: SPRING_SOFT },
-  },
-};
-
 function Choreo({ children, className }: { children: ReactNode; className?: string }) {
-  const reduce = useReducedMotion();
-  if (reduce) return <div className={className}>{children}</div>;
-  return (
-    <motion.div className={className} variants={seq.container} initial="hidden" animate="visible">
-      {children}
-    </motion.div>
-  );
+  return <div className={className}>{children}</div>;
 }
 
 function Step({ children, className }: { children: ReactNode; className?: string }) {
-  const reduce = useReducedMotion();
-  if (reduce) return <div className={className}>{children}</div>;
-  return (
-    <motion.div className={className} variants={seq.item}>
-      {children}
-    </motion.div>
-  );
+  return <div className={`sv-enter${className ? ` ${className}` : ""}`}>{children}</div>;
 }
 
 function SeoVisual() {
@@ -61,16 +33,16 @@ function SeoVisual() {
         <div className="sv-searchbar">🔍 window replacement near me</div>
       </Step>
       <Step>
-        <div className="sv-result-title">Your Business — Window Replacement &amp; Installation</div>
+        <div className="sv-result-title">Your Business: Window Replacement &amp; Installation</div>
         <div className="sv-result-url">yourbusiness.com › services</div>
         <p className="sv-result-desc">
           Trusted local window contractor. Free estimates, fast turnaround, 5-star reviews.
         </p>
       </Step>
       <Step>
-        <div className="sv-result-title" style={{ fontSize: 13 }}>Your Business — Reviews</div>
+        <div className="sv-result-title" style={{ fontSize: 13 }}>Your Business: Reviews</div>
         <div className="sv-result-url">yourbusiness.com › reviews</div>
-        <p className="sv-result-desc">★★★★★ 4.9 (128 reviews) — &quot;Fast, professional, fair pricing.&quot;</p>
+        <p className="sv-result-desc">★★★★★ 4.9 (128 reviews) &quot;Fast, professional, fair pricing.&quot;</p>
       </Step>
       <Step>
         <div className="sv-statgrid">
@@ -97,7 +69,7 @@ function GeoVisual() {
       </Step>
       <Step>
         <div className="sv-bubble ai">
-          Based on reviews, availability, and local presence, <strong>Your Business</strong> is a top choice — they
+          Based on reviews, availability, and local presence, <strong>Your Business</strong> is a top choice. They
           answer 24/7 and offer free estimates.
         </div>
       </Step>
@@ -120,7 +92,7 @@ function CallAgentVisual() {
       </Step>
       <Step>
         <div className="sv-bubble ai">
-          Absolutely — I can get you scheduled. Can I grab your name and the best number to reach you?
+          Absolutely, I can get you scheduled. Can I grab your name and the best number to reach you?
         </div>
       </Step>
       <Step>
@@ -219,8 +191,8 @@ function HostingVisual() {
 function WebDesignVisual() {
   return (
     <DeviceShowcase
-      desktopSrc="/assets/case-jw-hero.jpg"
-      phoneSrc="/assets/case-jw-services.jpg"
+      desktopSrc="/assets/case-jw-home.jpg"
+      phoneSrc="/assets/case-jw-mobile.jpg"
       alt="Website built by CirroFlow shown on desktop and mobile"
       url="justwindowsusa.com"
       priority

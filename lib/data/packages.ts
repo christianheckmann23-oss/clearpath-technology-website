@@ -20,7 +20,7 @@ export interface AddOn {
 }
 
 export const scalesNote =
-  "Pricing shown is a starting point. Larger or more complex projects are scoped and quoted individually.";
+  "Larger projects are quoted individually.";
 
 export const packages: PackageTier[] = [
   {
@@ -28,7 +28,7 @@ export const packages: PackageTier[] = [
     name: "Foundation",
     setupFee: 199,
     monthly: 20,
-    tagline: "Look credible and get found online.",
+    tagline: "A website with hosting and basic SEO.",
     included: [
       "Templated 3-5 page website build",
       "Website hosting",
@@ -39,15 +39,14 @@ export const packages: PackageTier[] = [
   {
     slug: "growth",
     name: "Growth",
-    setupFee: 499,
+    setupFee: 399,
     monthly: 35,
-    tagline: "Stay visible and keep showing up.",
+    tagline: "Custom design with ongoing SEO.",
     included: [
       "Everything in Foundation",
       "Custom website design (not templated)",
       "Full on-page + technical SEO",
-      "AI Search Optimization — be found in ChatGPT, Google AI, and Perplexity",
-      "1 blog post per month",
+      "AI Search Optimization (ChatGPT, Google AI, Perplexity)",
       "Vercel Analytics (pixel-only visitor tracking)",
     ],
     analytics: "pixel-only",
@@ -58,12 +57,11 @@ export const packages: PackageTier[] = [
     name: "Accelerate",
     setupFee: 899,
     monthly: 49,
-    tagline: "Get found, get automated, never miss a lead.",
+    tagline: "Everything in Growth, plus call answering and automation.",
     included: [
       "Everything in Growth",
       "AI Call Agent / virtual receptionist (monthly cost varies with usage)",
       "AI Automations, scoped to your business",
-      "3 blog posts per month",
       "Monthly email newsletter",
       "Full GA4 + conversion tracking dashboard",
     ],
@@ -77,14 +75,14 @@ export const addOns: AddOn[] = [
     name: "Social Media Management",
     pricing: "$59.99/mo base + $20 per additional account managed",
     description:
-      "Available as an add-on for Accelerate-tier clients — we post and manage your social presence so it matches everything else we're building for you.",
+      "Posting and account management, for Accelerate clients.",
   },
   {
     slug: "advertising",
     name: "Advertising / Ads Management",
-    pricing: "Custom — scoped per campaign",
+    pricing: "Custom, per campaign",
     description:
-      "Paid campaign management on Google and Meta. Ad spend is always billed directly to your own ad accounts, separate from our management fee.",
+      "Paid campaign management on Google and Meta. Ad spend is always billed directly to your own ad accounts, separate from the management fee.",
   },
   {
     slug: "gbp-workspace-setup",
@@ -98,20 +96,20 @@ export const addOns: AddOn[] = [
     name: "Email Newsletter",
     pricing: "$5/mo",
     description:
-      "Add a monthly email newsletter to Foundation or Growth — included standard with Accelerate.",
+      "A monthly email newsletter. Already included in Accelerate.",
   },
   {
     slug: "blog-content",
     name: "Blog Content",
     pricing: "$5 per post",
     description:
-      "Add blog posts to Foundation, which doesn't include any standard — Growth and Accelerate already include monthly posts.",
+      "Blog posts written for your website, available with any plan.",
   },
   {
     slug: "ai-automations-custom",
     name: "AI Automations (Custom / Advanced)",
-    pricing: "Custom — schedule a consultation",
+    pricing: "Custom, after a free consultation",
     description:
-      "Accelerate includes baseline automation. Larger or more complex automation builds beyond that are scoped and quoted after a free consultation.",
+      "For automation beyond what Accelerate includes.",
   },
 ];

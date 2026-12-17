@@ -1,35 +1,25 @@
-"use client";
-
-import { motion } from "motion/react";
+import { MapPin } from "lucide-react";
 import { BrandLogo } from "@/components/brand-logo";
-import { track } from "@vercel/analytics";
+import { TrackedLink } from "@/components/ui/tracked-link";
 import { coreServices } from "@/lib/data/services";
 import { site } from "@/lib/data/site";
-import { staggerContainer, fadeUpItem, viewportOnce } from "@/lib/motion-variants";
 import { AnalyticsEvent } from "@/lib/analytics";
 
 export function SiteFooter() {
   return (
-    <footer>
+    <footer className="site-footer">
       <div className="container">
-        <motion.div
-          className="footer-top"
-          variants={staggerContainer}
-          initial="hidden"
-          whileInView="visible"
-          viewport={viewportOnce}
-        >
-          <motion.div variants={fadeUpItem}>
+        <div className="footer-top">
+          <div>
             <a href="/" className="nav-logo" aria-label="CirroFlow Technologies home">
-              <BrandLogo />
+              <BrandLogo onDark />
             </a>
             <p className="footer-brand-desc">
-              Websites, AI search visibility, and automation for small businesses that want to look credible online
-              and stop losing leads to slow follow-up.
+              Websites and marketing for local businesses, from Amherst, Ohio.
             </p>
-          </motion.div>
-          <motion.div className="footer-col" variants={fadeUpItem}>
-            <h4>Services</h4>
+          </div>
+          <div>
+            <h2>Services</h2>
             <ul>
               {coreServices.map((service) => (
                 <li key={service.slug}>
@@ -37,42 +27,56 @@ export function SiteFooter() {
                 </li>
               ))}
             </ul>
-          </motion.div>
-          <motion.div className="footer-col" variants={fadeUpItem}>
-            <h4>Company</h4>
+          </div>
+          <div>
+            <h2>Company</h2>
             <ul>
-              <li><a href="/about">About Us</a></li>
+              <li><a href="/about">About</a></li>
+              <li><a href="/case-studies">Our work</a></li>
               <li><a href="/packages">Pricing</a></li>
-              <li><a href="/case-studies">Our Work</a></li>
               <li><a href="/blog">Blog</a></li>
-              <li><a href="/contact">Contact</a></li>
-            </ul>
-          </motion.div>
-          <motion.div className="footer-col" variants={fadeUpItem}>
-            <h4>Resources</h4>
-            <ul>
-              <li>
-                <a href="/contact" onClick={() => track(AnalyticsEvent.ContactCtaClick, { location: "footer" })}>
-                  Start the Conversation
-                </a>
-              </li>
               <li><a href="/faq">FAQ</a></li>
-              <li><a href="/privacy">Privacy Policy</a></li>
-              <li><a href="/terms">Terms of Service</a></li>
-              <li><a href="/cookies">Cookie Policy</a></li>
-              <li>
-                <a
-                  href={`tel:${site.phoneHref.replace("tel:", "")}`}
-                  onClick={() => track(AnalyticsEvent.PhoneClick, { location: "footer" })}
-                >
-                  {site.phone}
-                </a>
-              </li>
             </ul>
-          </motion.div>
-        </motion.div>
+          </div>
+          <div>
+            <h2>Get in touch</h2>
+            <ul>
+              <li>{site.city}, Ohio</li>
+              <li>
+                <TrackedLink href={site.phoneHref} event={AnalyticsEvent.PhoneClick} properties={{ location: "footer" }}>
+                  {site.phone}
+                </TrackedLink>
+              </li>
+              <li>
+                <TrackedLink
+                  href={`mailto:${site.email}`}
+                  event={AnalyticsEvent.EmailClick}
+                  properties={{ location: "footer" }}
+                >
+                  {site.email}
+                </TrackedLink>
+              </li>
+              <li><a href={site.facebook} target="_blank" rel="noopener">Facebook</a></li>
+            </ul>
+          </div>
+        </div>
+        <div className="footer-areas">
+          <h2>Areas Supported</h2>
+          <ul>
+            {site.counties.map((county) => (
+              <li key={county}>{county} County</li>
+            ))}
+          </ul>
+          <a href={site.mapHref} target="_blank" rel="noopener" className="footer-map">
+            <MapPin size={18} aria-hidden="true" />
+            View Northeast Ohio on Google Maps
+          </a>
+        </div>
         <div className="footer-bottom">
-          <p>© 2026 {site.legalName}. All rights reserved.</p>
+          <span>
+            © 2026 {site.legalName}. <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> ·{" "}
+            <a href="/cookies">Cookies</a>
+          </span>
         </div>
       </div>
     </footer>

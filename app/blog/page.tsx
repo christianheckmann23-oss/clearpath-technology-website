@@ -3,8 +3,6 @@ import { SiteNav } from "@/components/site-nav";
 import { SiteFooter } from "@/components/site-footer";
 import { CtaSection } from "@/components/cta-section";
 import { PageHero } from "@/components/page-hero";
-import { TapLink } from "@/components/ui/tap-link";
-import { TiltCard } from "@/components/ui/motion-primitives";
 import { getAllPosts } from "@/lib/blog";
 
 export const metadata: Metadata = {
@@ -20,17 +18,20 @@ export default function BlogIndexPage() {
       <SiteNav />
       <main id="main-content">
         <PageHero
-          eyebrow="Blog"
-          title={<>Notes on <em>growing</em> a small business online.</>}
-          lede="Practical writing on web design, SEO, AI search optimization, and automation — no fluff."
+          title={"Blog"}
+          lede="Articles on websites, SEO, and AI search for small businesses."
+          photo={{
+            src: "/assets/photos/window-desk.jpg",
+            alt: "Open laptop on a desk by a window with plants",
+            position: "30% 60%",
+          }}
         />
         <section className="blog-section">
           <div className="container">
             {posts.length > 0 ? (
               <div className="blog-list">
                 {posts.map((post) => (
-                  <TiltCard key={post.slug} max={3}>
-                  <TapLink href={`/blog/${post.slug}`} className="blog-card" variant="row">
+                  <a href={`/blog/${post.slug}`} className="blog-card" key={post.slug}>
                     <div className="blog-card-date">
                       {new Date(post.date).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" })}
                     </div>
@@ -41,14 +42,13 @@ export default function BlogIndexPage() {
                         <span className="stag" key={tag}>{tag}</span>
                       ))}
                     </div>
-                  </TapLink>
-                  </TiltCard>
+                  </a>
                 ))}
               </div>
             ) : (
               <div className="case-study-empty">
                 <div className="case-study-empty-title">First post coming soon</div>
-                <p>We&apos;re working on it — check back shortly.</p>
+                <p>Check back soon.</p>
               </div>
             )}
           </div>

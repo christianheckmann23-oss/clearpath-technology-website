@@ -9,13 +9,13 @@ export interface IndustryInfo {
 export const industries: IndustryInfo[] = [
   {
     slug: "home-services",
-    label: "Home Services & Contractors",
+    label: "Home Services",
     description: "Window, roofing, HVAC, and other contractor businesses that live or die on lead response time.",
   },
   {
     slug: "healthcare-wellness",
     label: "Healthcare & Wellness",
-    description: "Small healthcare and wellness businesses — brought to you by a team with real healthcare consulting and pharmacy experience.",
+    description: "Small healthcare and wellness businesses.",
   },
   {
     slug: "general-business",
@@ -37,10 +37,14 @@ export interface CaseStudy {
   clientUrl?: string;
   status: "published" | "coming-soon";
   headline: string;
+  /** Two plain sentences for the homepage card */
+  summary: string;
   /** Rendered directly after the linked client name — start mid-sentence ("had a...", "is a..."). */
   challenge: string;
   solution: string;
   metrics: CaseStudyMetric[];
+  /** What was built, for projects without measured results */
+  deliverables?: string[];
   heroImage?: string;
   /** Optional card image for the industry tabs — a composite/device shot shown
       as-is instead of wrapping heroImage in a browser frame. */
@@ -55,18 +59,20 @@ export const caseStudies: CaseStudy[] = [
     clientLocation: "Mentor, OH",
     clientUrl: "https://www.justwindowsusa.com",
     status: "published",
-    headline: "232 SEO issues cleared in 4 days. Leads automated.",
+    summary:
+      "Website rebuild that reduced 235 SEO issues to 3 in four days, with automatic replies to every quote request.",
+    headline: "Website rebuild, SEO fixes, and automated lead replies",
     challenge:
-      "had a WordPress site carrying 235 SEO issues — 7 pages with no H1, 8 pages Google couldn't read, and a quote form with no automated follow-up. Every unanswered lead was a potential job going to a competitor.",
+      "had a WordPress site carrying 235 SEO issues: 7 pages with no main heading, 8 pages Google couldn't read, and a quote form with no automated follow-up.",
     solution:
-      "CirroFlow rebuilt the site as a clean, fast website, ran a Semrush-driven SEO optimization across every page, and wired up an automation that sends an instant confirmation to every customer and an instant alert to the owner the moment a form is submitted.",
+      "CirroFlow rebuilt the site, used Semrush to fix SEO issues on every page, and set up an automation that confirms each quote request with the customer and alerts the owner.",
     metrics: [
-      { value: "232", label: "SEO issues resolved — 235 down to 3 in 4 days" },
+      { value: "232", label: "SEO issues fixed in 4 days" },
       { value: "97%", label: "Semrush site health score after rebuild" },
       { value: "$20", label: "Monthly hosting, down from $75/mo" },
-      { value: "0s", label: "Lead response delay — automation fires instantly on every form submission" },
+      { value: "0s", label: "Wait for a reply after a quote request" },
     ],
-    heroImage: "/assets/case-jw-hero.jpg",
+    heroImage: "/assets/case-jw-home.jpg",
   },
   {
     slug: "apex-strength-club",
@@ -75,18 +81,21 @@ export const caseStudies: CaseStudy[] = [
     clientLocation: "Vermilion, OH",
     clientUrl: "https://apexstrengthclub.com",
     status: "published",
-    headline: "Launch-ready before the doors open.",
+    summary:
+      "New website for a family-owned gym, with memberships available online during construction.",
+    headline: "Website and local SEO for a new gym",
     challenge:
-      "is a family-owned, premium 24/7 strength gym opening in Vermilion, Ohio. With opening day approaching and the space still under construction, the club had no website and no search presence — locals couldn't find it, and there was nowhere to send interested members.",
+      "is a family-owned 24/7 strength gym in Vermilion, Ohio. With opening day coming and construction still underway, it had no website and couldn't be found in search.",
     solution:
-      "CirroFlow designed and built a premium dark-and-gold website to match the gym floor — memberships, amenities, and a build-progress page that turns the construction phase into anticipation — and laid the local search groundwork so the club is indexed and findable before opening day.",
-    metrics: [
-      { value: "0", label: "Days open at launch — website and memberships live while the gym was still under construction" },
-      { value: "24/7", label: "Always-open positioning carried through the whole site, from hero to memberships" },
-      { value: "100%", label: "Mobile-first build — most members will find and browse the gym from a phone" },
-      { value: "Day 1", label: "Local search groundwork done during the build-out — indexed and findable from day one" },
+      "CirroFlow built a dark-and-gold site to match the gym floor, with memberships, amenities, and a build-progress page. Local search setup was done before opening day.",
+    metrics: [],
+    deliverables: [
+      "Custom website design",
+      "Membership and amenities pages",
+      "Build-progress page",
+      "Local search setup",
     ],
-    heroImage: "/assets/case-apex-hero.jpg",
+    heroImage: "/assets/case-apex-home.jpg",
     cardImage: "/assets/case-apex-devices.jpg",
   },
 ];

@@ -8,7 +8,7 @@ import { PackagesSection, AddOnsSection } from "@/components/packages-section";
 export const metadata: Metadata = {
   title: "Pricing | CirroFlow Technologies",
   description:
-    "Three fixed packages for small business websites, SEO, AI search optimization, and automation — Foundation, Growth, and Accelerate. Pricing scales for larger projects.",
+    "Website and marketing plans for small businesses: Foundation, Growth, and Accelerate. From $199 setup and $20/mo.",
 };
 
 export default function PackagesPage() {
@@ -17,9 +17,13 @@ export default function PackagesPage() {
       <SiteNav />
       <main id="main-content">
         <PageHero
-          eyebrow="Pricing"
-          title={<>Pick the package that <em>fits</em>. No custom quote required.</>}
-          lede="Three fixed packages covering everything from a credible first website to a fully automated growth engine. Pricing shown is a starting point — larger or more complex projects are scoped and quoted individually."
+          title="Plans and pricing"
+          lede="Each plan has a one-time setup fee and a monthly fee. Cancel anytime."
+          photo={{
+            src: "/assets/amherst/town-hall.jpg",
+            alt: "Amherst Town Hall, the sandstone building on South Main Street",
+            position: "50% 30%",
+          }}
         />
         <PackagesSection />
         <AddOnsSection />

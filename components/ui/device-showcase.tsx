@@ -12,16 +12,16 @@ interface DeviceShowcaseProps {
 
 /**
  * Desktop browser mockup with a phone frame overlapping the bottom-right
- * corner — the classic "responsive site" composite. Both frames show real
- * screenshots; the phone crops the top-left of its source image.
+ * corner. Both frames show real screenshots. phoneSrc must be a mobile
+ * screenshot (about 9:20, with space at the top for the notch).
  */
 export function DeviceShowcase({ desktopSrc, phoneSrc, alt, url, priority }: DeviceShowcaseProps) {
   return (
     <div className="device-showcase">
-      <BrowserMockup src={desktopSrc} alt={alt} url={url} priority={priority} />
+      <BrowserMockup src={desktopSrc} alt={alt} url={url} width={1920} height={1200} priority={priority} />
       {phoneSrc && (
         <div className="phone-mockup" aria-hidden="true">
-          <Image src={phoneSrc} alt="" fill sizes="140px" style={{ objectFit: "cover", objectPosition: "left top" }} />
+          <Image src={phoneSrc} alt="" fill sizes="200px" style={{ objectFit: "cover", objectPosition: "center top" }} />
         </div>
       )}
     </div>

@@ -49,8 +49,8 @@ export default function TermsPage() {
             <p>
               The Site describes our services for informational purposes. Descriptions, pricing references, package
               details, and timelines on the Site are not offers and do not create a binding contract. All website,
-              hosting, SEO, AI, and automation services are provided under a separate written agreement — such as a
-              services agreement, statement of work, or proposal — accepted by both parties. If there is any conflict
+              hosting, SEO, AI, and automation services are provided under a separate written agreement (such as a
+              services agreement, statement of work, or proposal) accepted by both parties. If there is any conflict
               between these Terms and a signed services agreement, the signed services agreement controls for the
               services it covers.
             </p>
@@ -65,14 +65,14 @@ export default function TermsPage() {
 
             <h2>6. Intellectual Property</h2>
             <p>
-              The Site and its contents — including text, graphics, logos, page designs, and code — are owned by
+              The Site and its contents, including text, graphics, logos, page designs, and code, are owned by
               CirroFlow or its licensors and are protected by copyright, trademark, and other intellectual property
               laws. You may view and print pages for your own business evaluation purposes, but you may not otherwise
               copy, modify, distribute, or create derivative works from the Site without our written consent.
             </p>
             <p>
-              Third-party product and company names mentioned on the Site — including Google, Microsoft, Vercel, and
-              others — are trademarks of their respective owners. Their appearance on the Site does not imply
+              Third-party product and company names mentioned on the Site, including Google, Microsoft, Vercel, and
+              others, are trademarks of their respective owners. Their appearance on the Site does not imply
               endorsement of CirroFlow by those companies.
             </p>
 
@@ -102,8 +102,8 @@ export default function TermsPage() {
             <h2>10. Limitation of Liability</h2>
             <p>
               TO THE FULLEST EXTENT PERMITTED BY LAW, CIRROFLOW AND ITS MEMBERS, OFFICERS, EMPLOYEES, AND AGENTS WILL
-              NOT BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, OR PUNITIVE DAMAGES — INCLUDING LOST
-              PROFITS, LOST DATA, OR BUSINESS INTERRUPTION — ARISING OUT OF OR RELATED TO YOUR USE OF THE SITE, EVEN IF
+              NOT BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, OR PUNITIVE DAMAGES, INCLUDING LOST
+              PROFITS, LOST DATA, OR BUSINESS INTERRUPTION, ARISING OUT OF OR RELATED TO YOUR USE OF THE SITE, EVEN IF
               WE HAVE BEEN ADVISED OF THE POSSIBILITY OF SUCH DAMAGES. OUR TOTAL LIABILITY ARISING OUT OF OR RELATED TO
               THE SITE WILL NOT EXCEED ONE HUNDRED U.S. DOLLARS ($100). THIS SECTION APPLIES TO THE SITE ONLY;
               LIABILITY FOR CONTRACTED SERVICES IS ADDRESSED IN THE APPLICABLE SERVICES AGREEMENT.
@@ -147,7 +147,23 @@ export default function TermsPage() {
               you and CirroFlow regarding use of the Site, and supersede any prior understandings on that subject.
             </p>
 
-            <h2>16. Contact Us</h2>
+            {/* Attribution is a condition of the photo license. Keep while the Amherst photos are in use. */}
+            <h2>16. Photo Credits</h2>
+            <p>
+              Amherst, Ohio photographs by{" "}
+              <a href="https://commons.wikimedia.org/wiki/Category:Buildings_in_Amherst,_Ohio" target="_blank" rel="noopener">
+                w_lemay
+              </a>
+              , cropped, licensed under{" "}
+              <a href="https://creativecommons.org/licenses/by-sa/2.0/" target="_blank" rel="noopener">CC BY-SA 2.0</a>.
+              Lorain Lighthouse photograph by{" "}
+              <a href="https://commons.wikimedia.org/wiki/File:Lorain_West_Breakwater_Light.jpg" target="_blank" rel="noopener">
+                Rona Proudfoot
+              </a>
+              , cropped, under the same license.
+            </p>
+
+            <h2>17. Contact Us</h2>
             <div className="legal-contact-box">
               <p>{site.legalName}</p>
               <p><a href={`mailto:${site.email}`}>{site.email}</a></p>

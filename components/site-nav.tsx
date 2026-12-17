@@ -1,193 +1,127 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion } from "motion/react";
-import { track } from "@vercel/analytics";
-import { megaMenuGroups, mobilePrimaryLinks, mobileServiceLinks, primaryNav } from "@/lib/data/nav";
+import { ChevronDown, Menu, X } from "lucide-react";
+import { primaryNav, serviceNav } from "@/lib/data/nav";
 import { site } from "@/lib/data/site";
-import { overlayFade, dropdownFade, navLinkReveal, staggerContainer, buttonHover, buttonTap } from "@/lib/motion-variants";
-import { useHasHover } from "@/components/ui/motion-primitives";
 import { AnalyticsEvent } from "@/lib/analytics";
 import { BrandLogo } from "@/components/brand-logo";
+import { TrackedLink } from "@/components/ui/tracked-link";
 
 export function SiteNav() {
-  const [isOpen, setIsOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
   const servicesRef = useRef<HTMLLIElement>(null);
-  const hasHover = useHasHover();
 
   useEffect(() => {
-    document.body.classList.toggle("menu-open", isOpen);
-  }, [isOpen]);
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40);
-    window.addEventListener("scroll", onScroll);
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
-  // Click-outside close — needed because the trigger is click-toggled
-  // (no page to navigate to anymore) rather than only hover-driven.
-  useEffect(() => {
-    if (!servicesOpen) return;
-    const onClick = (e: MouseEvent) => {
-      if (servicesRef.current && !servicesRef.current.contains(e.target as Node)) setServicesOpen(false);
+    if (!menuOpen && !servicesOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      setMenuOpen(false);
+      setServicesOpen(false);
     };
-    document.addEventListener("mousedown", onClick);
-    return () => document.removeEventListener("mousedown", onClick);
-  }, [servicesOpen]);
+    const onPointer = (e: PointerEvent) => {
+      if (!servicesRef.current?.contains(e.target as Node)) setServicesOpen(false);
+    };
+    document.addEventListener("keydown", onKey);
+    document.addEventListener("pointerdown", onPointer);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.removeEventListener("pointerdown", onPointer);
+    };
+  }, [menuOpen, servicesOpen]);
 
   return (
-    <>
-      {/* ── FULLSCREEN MENU ─────────────────────── */}
-      <AnimatePresence>
-        {isOpen && (
-          <motion.nav
-            className="fullscreen-menu"
-            id="fullscreen-menu"
-            aria-label="Full screen navigation"
-            variants={overlayFade}
-            initial="hidden"
-            animate="visible"
-            exit="hidden"
-          >
-            <div className="fullscreen-menu-scroll">
-              <motion.ul
-                className="fullscreen-menu-primary"
-                variants={staggerContainer}
-                initial="hidden"
-                animate="visible"
-                exit="hidden"
-              >
-                {mobilePrimaryLinks.map((link) => (
-                  <li key={link.href}>
-                    <motion.a href={link.href} variants={navLinkReveal} onClick={() => setIsOpen(false)}>
-                      {link.label}
-                    </motion.a>
-                  </li>
-                ))}
-              </motion.ul>
-              <span className="fullscreen-menu-label">Services</span>
-              <motion.ul
-                className="fullscreen-menu-secondary"
-                variants={staggerContainer}
-                initial="hidden"
-                animate="visible"
-                exit="hidden"
-              >
-                {mobileServiceLinks.map((link) => (
-                  <li key={link.href}>
-                    <motion.a href={link.href} variants={navLinkReveal} onClick={() => setIsOpen(false)}>
-                      {link.label}
-                    </motion.a>
-                  </li>
-                ))}
-              </motion.ul>
-            </div>
-            <a
-              className="fullscreen-menu-footer"
-              href={site.phoneHref}
-              onClick={() => track(AnalyticsEvent.PhoneClick, { location: "nav_mobile" })}
-            >
-              {site.phone}
-            </a>
-          </motion.nav>
-        )}
-      </AnimatePresence>
-
-      {/* ── NAV ────────────────────────────────── */}
-      <nav className={`site-nav${scrolled ? " scrolled" : ""}`} id="sitenav">
+    <header className="site-nav">
+      <a className="skip-link" href="#main-content">Skip to main content</a>
+      <div className="container site-nav-inner">
         <a href="/" className="nav-logo" aria-label="CirroFlow Technologies home">
           <BrandLogo priority />
         </a>
-        <ul className="nav-links">
-          <li
-            className="nav-services"
-            ref={servicesRef}
-            onMouseEnter={hasHover ? () => setServicesOpen(true) : undefined}
-            onMouseLeave={hasHover ? () => setServicesOpen(false) : undefined}
-            onFocus={() => setServicesOpen(true)}
-            onBlur={(e) => {
-              if (!e.currentTarget.contains(e.relatedTarget as Node)) setServicesOpen(false);
-            }}
-          >
-            <button
-              type="button"
-              className="nav-services-trigger"
-              aria-expanded={servicesOpen}
-              onClick={() => setServicesOpen((open) => (hasHover ? true : !open))}
+        <nav aria-label="Main">
+          <ul className="nav-links">
+            <li
+              className="nav-services"
+              ref={servicesRef}
+              onBlur={(e) => {
+                if (!e.currentTarget.contains(e.relatedTarget as Node)) setServicesOpen(false);
+              }}
             >
-              Services
-            </button>
-            <AnimatePresence>
+              <button
+                type="button"
+                className="nav-services-trigger"
+                aria-expanded={servicesOpen}
+                onClick={() => setServicesOpen((open) => !open)}
+              >
+                Services <ChevronDown size={17} strokeWidth={2.5} aria-hidden="true" />
+              </button>
               {servicesOpen && (
-                <motion.div
-                  className="services-mega"
-                  aria-label="CirroFlow services menu"
-                  variants={dropdownFade}
-                  initial="hidden"
-                  animate="visible"
-                  exit="hidden"
-                >
-                  <div className="services-mega-inner">
-                    <div className="services-mega-intro">
-                      <span className="services-mega-kicker">CirroFlow Services</span>
-                      <span className="services-mega-title">
-                        Explore every way we help you grow.
-                      </span>
-                      <p className="services-mega-text">
-                        Grouped by outcome: build your website, get found, and automate the busywork.
-                      </p>
-                    </div>
-                    {megaMenuGroups.map((group) => (
-                      <div className="mega-group" key={group.title}>
-                        <div className="mega-group-title">{group.title}</div>
-                        {group.links.map((link) => (
-                          <a href={link.href} key={link.href} onClick={() => setServicesOpen(false)}>
-                            <strong>{link.label}</strong>
-                            <span>{link.description}</span>
-                          </a>
-                        ))}
-                      </div>
+                <div className="services-menu">
+                  <ul>
+                    {serviceNav.map((link) => (
+                      <li key={link.href}><a href={link.href}>{link.label}</a></li>
                     ))}
-                  </div>
-                </motion.div>
+                  </ul>
+                </div>
               )}
-            </AnimatePresence>
-          </li>
-          {primaryNav.map((link) => (
-            <li key={link.href}>
-              <a href={link.href}>{link.label}</a>
             </li>
-          ))}
-        </ul>
-        <div style={{ display: "flex", alignItems: "center", gap: "20px" }}>
-          <motion.a
+            {primaryNav.map((link) => (
+              <li key={link.href}><a href={link.href}>{link.label}</a></li>
+            ))}
+          </ul>
+        </nav>
+        <div className="nav-actions">
+          <TrackedLink
+            href={site.phoneHref}
+            className="nav-phone"
+            event={AnalyticsEvent.PhoneClick}
+            properties={{ location: "nav" }}
+          >
+            {site.phone}
+          </TrackedLink>
+          <TrackedLink
             href="/contact"
-            className="nav-cta-btn"
-            whileHover={buttonHover}
-            whileTap={buttonTap}
-            onClick={() => track(AnalyticsEvent.ContactCtaClick, { location: "nav" })}
+            className="btn-solid"
+            event={AnalyticsEvent.ContactCtaClick}
+            properties={{ location: "nav" }}
           >
-            Start the Conversation →
-          </motion.a>
-          <motion.button
-            className="hamburger"
-            id="hamburger"
+            Get a free audit
+          </TrackedLink>
+          <button
             type="button"
-            aria-label="Toggle menu"
-            aria-controls="fullscreen-menu"
-            aria-expanded={isOpen}
-            onClick={() => setIsOpen((open) => !open)}
-            whileTap={buttonTap}
+            className="menu-toggle"
+            aria-label={menuOpen ? "Close menu" : "Open menu"}
+            aria-controls="mobile-menu"
+            aria-expanded={menuOpen}
+            onClick={() => setMenuOpen((open) => !open)}
           >
-            <span></span>
-            <span></span>
-            <span></span>
-          </motion.button>
+            {menuOpen ? <X size={28} aria-hidden="true" /> : <Menu size={28} aria-hidden="true" />}
+          </button>
         </div>
-      </nav>
-    </>
+      </div>
+      {menuOpen && (
+        <nav className="mobile-menu" id="mobile-menu" aria-label="Mobile">
+          <ul>
+            {[...primaryNav, { label: "Contact", href: "/contact" }].map((link) => (
+              <li key={link.href}><a href={link.href}>{link.label}</a></li>
+            ))}
+          </ul>
+          <p className="mobile-menu-label">Services</p>
+          <ul className="mobile-menu-services">
+            {serviceNav.map((link) => (
+              <li key={link.href}><a href={link.href}>{link.label}</a></li>
+            ))}
+          </ul>
+          <TrackedLink
+            href={site.phoneHref}
+            className="btn-solid"
+            event={AnalyticsEvent.PhoneClick}
+            properties={{ location: "nav_mobile" }}
+          >
+            Call {site.phone}
+          </TrackedLink>
+        </nav>
+      )}
+    </header>
   );
 }

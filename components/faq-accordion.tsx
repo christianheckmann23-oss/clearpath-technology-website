@@ -1,75 +1,23 @@
-"use client";
-
-import { useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { SPRING_SOFT } from "@/lib/motion-variants";
 import { FAQS } from "@/lib/data/faqs";
 
-export function FaqAccordion() {
-  const [open, setOpen] = useState<number | null>(0);
-  const reduce = useReducedMotion();
+/** First column is the shorter one because its first answer starts open. */
+const HALF = Math.floor(FAQS.length / 2);
+const COLUMNS = [FAQS.slice(0, HALF), FAQS.slice(HALF)];
 
-  // Reduced motion: native <details> keeps full semantics with zero animation.
-  if (reduce) {
-    return (
-      <section className="faq-section">
-        <div className="container">
-          <div className="faq-list">
-            {FAQS.map((item) => (
-              <details className="faq-item" key={item.q}>
+export function FaqAccordion() {
+  return (
+    <section className="faq-section">
+      <div className="container faq-grid">
+        {COLUMNS.map((column, c) => (
+          <div key={column[0].q}>
+            {column.map((item, i) => (
+              <details className="faq-item" key={item.q} open={c === 0 && i === 0}>
                 <summary>{item.q}</summary>
                 <p>{item.a}</p>
               </details>
             ))}
           </div>
-        </div>
-      </section>
-    );
-  }
-
-  return (
-    <section className="faq-section">
-      <div className="container">
-        <div className="faq-list">
-          {FAQS.map((item, i) => {
-            const isOpen = open === i;
-            return (
-              <div className="faq-item" key={item.q}>
-                <button
-                  type="button"
-                  className="faq-trigger"
-                  aria-expanded={isOpen}
-                  aria-controls={`faq-panel-${i}`}
-                  onClick={() => setOpen(isOpen ? null : i)}
-                >
-                  <span>{item.q}</span>
-                  <motion.span
-                    className="faq-icon"
-                    animate={{ rotate: isOpen ? 45 : 0 }}
-                    transition={SPRING_SOFT}
-                    aria-hidden="true"
-                  >
-                    +
-                  </motion.span>
-                </button>
-                <AnimatePresence initial={false}>
-                  {isOpen && (
-                    <motion.div
-                      id={`faq-panel-${i}`}
-                      initial={{ height: 0, opacity: 0 }}
-                      animate={{ height: "auto", opacity: 1 }}
-                      exit={{ height: 0, opacity: 0 }}
-                      transition={{ ...SPRING_SOFT, opacity: { duration: 0.2 } }}
-                      style={{ overflow: "hidden" }}
-                    >
-                      <p>{item.a}</p>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </div>
-            );
-          })}
-        </div>
+        ))}
       </div>
     </section>
   );

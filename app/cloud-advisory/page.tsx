@@ -2,8 +2,7 @@ import type { Metadata } from "next";
 import { SiteNav } from "@/components/site-nav";
 import { SiteFooter } from "@/components/site-footer";
 import { PageHero } from "@/components/page-hero";
-import { TapLink } from "@/components/ui/tap-link";
-import { site } from "@/lib/data/site";
+import { CtaSection } from "@/components/cta-section";
 
 export const metadata: Metadata = {
   title: "Cloud & IT Advisory | CirroFlow Technologies",
@@ -46,8 +45,13 @@ export default function CloudAdvisoryPage() {
       <main id="main-content">
         <PageHero
           eyebrow="Cloud & IT Advisory"
-          title={<>One managed Microsoft <em>foundation</em> for your business.</>}
-          lede="For businesses that need Azure, Microsoft 365, identity, and security managed as one platform — not scattered tools. This is custom-quoted, scoped work, separate from our standard web/AI packages."
+          title={"Microsoft cloud and IT advisory"}
+          lede="Azure, Microsoft 365, identity, and security, managed together. Quoted per project, separate from the standard plans."
+          photo={{
+            src: "/assets/photos/office-desk.jpg",
+            alt: "Laptop and monitor on an office desk",
+            position: "60% 50%",
+          }}
         />
 
         <section className="capability-section">
@@ -75,7 +79,7 @@ export default function CloudAdvisoryPage() {
                 </ul>
               </div>
               <div className="checklist-panel">
-                <h3>How we implement it</h3>
+                <h3>How it is implemented</h3>
                 <ul>
                   {HOW_WE_IMPLEMENT.map((item) => (
                     <li key={item}>{item}</li>
@@ -86,22 +90,7 @@ export default function CloudAdvisoryPage() {
           </div>
         </section>
 
-        <section className="cta-section">
-          <div className="cta-bg-text" aria-hidden="true">CLOUD</div>
-          <div className="container">
-            <h2>Clean up the stack<br /><em>before it gets expensive.</em></h2>
-            <div className="cta-body">
-              <p className="cta-sub">
-                A short Microsoft Cloud audit shows licensing waste, security gaps, and migration opportunities —
-                scoped and quoted for your environment.
-              </p>
-              <div className="cta-actions-group">
-                <TapLink href="/contact" className="btn-cta-primary">Get My Free Assessment →</TapLink>
-                <p className="cta-phone">Or call us: <a href={site.phoneHref}>{site.phone}</a></p>
-              </div>
-            </div>
-          </div>
-        </section>
+        <CtaSection />
       </main>
       <SiteFooter />
     </>

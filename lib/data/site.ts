@@ -5,5 +5,11 @@ export const site = {
   phone: "440-453-6752",
   phoneHref: "tel:+14404536752",
   email: "info@cirroflowtech.com",
-  areaServed: "United States",
+  city: "Amherst",
+  region: "OH",
+  /** Lorain County first, then the counties that border it, then the rest of the region. */
+  counties: ["Lorain", "Cuyahoga", "Medina", "Erie", "Huron", "Ashland", "Summit", "Lake"],
+  /** Opens Google Maps zoomed to show all of the counties above. */
+  mapHref: "https://www.google.com/maps/@?api=1&map_action=map&center=41.3%2C-82.0&zoom=9",
+  facebook: "https://www.facebook.com/profile.php?id=61591804792398",
 };

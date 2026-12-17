@@ -23,7 +23,7 @@ export default function CookiesPage() {
             <h2>1. What Are Cookies</h2>
             <p>
               Cookies are small text files that a website stores on your device to remember information about your
-              visit. Similar technologies — such as local storage and pixels — serve the same purpose, and we refer to
+              visit. Similar technologies, such as local storage and pixels, serve the same purpose, and we refer to
               them collectively as &quot;cookies.&quot; This Cookie Policy explains what cookies {site.url} uses and
               how you can control them. It works together with our <a href="/privacy">Privacy Policy</a>.
             </p>
@@ -35,17 +35,17 @@ export default function CookiesPage() {
             </p>
             <ul>
               <li>
-                <strong>Essential cookies</strong> — Set by our hosting infrastructure so the site loads securely and
+                <strong>Essential cookies</strong>: Set by our hosting infrastructure so the site loads securely and
                 routes traffic correctly. Required for the site to function and cannot be disabled.
               </li>
               <li>
-                <strong>Analytics cookies</strong> — Set by Vercel Analytics or Google Analytics 4 (cookies such as{" "}
+                <strong>Analytics cookies</strong>: Set by Vercel Analytics or Google Analytics 4 (cookies such as{" "}
                 <code>_ga</code> and <code>_ga_*</code>) to count visits, page views, and conversion events so we can
                 improve the site. Data is aggregated and does not identify you personally. Retained for up to 24
                 months.
               </li>
               <li>
-                <strong>Performance cookies</strong> — Used by Vercel&apos;s edge network to monitor uptime, route
+                <strong>Performance cookies</strong>: Used by Vercel&apos;s edge network to monitor uptime, route
                 requests to the nearest server, and protect against abuse. Session to short-term duration.
               </li>
             </ul>
@@ -54,11 +54,11 @@ export default function CookiesPage() {
             <p>The analytics and performance cookies above are set by third parties on our behalf:</p>
             <ul>
               <li>
-                <strong>Google Analytics 4</strong> — usage analytics. See{" "}
+                <strong>Google Analytics 4</strong>: usage analytics. See{" "}
                 <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google&apos;s Privacy Policy</a>.
               </li>
               <li>
-                <strong>Vercel</strong> — website hosting, edge delivery, and analytics. See{" "}
+                <strong>Vercel</strong>: website hosting, edge delivery, and analytics. See{" "}
                 <a href="https://vercel.com/legal/privacy-policy" target="_blank" rel="noopener noreferrer">Vercel&apos;s Privacy Policy</a>.
               </li>
             </ul>
@@ -70,16 +70,16 @@ export default function CookiesPage() {
             <h2>4. How to Control Cookies</h2>
             <ul>
               <li>
-                <strong>Browser settings</strong> — Every major browser lets you block or delete cookies. Blocking
+                <strong>Browser settings</strong>: Every major browser lets you block or delete cookies. Blocking
                 non-essential cookies will not affect your ability to use this site.
               </li>
               <li>
-                <strong>Google Analytics opt-out</strong> — Install{" "}
+                <strong>Google Analytics opt-out</strong>: Install{" "}
                 <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener noreferrer">Google&apos;s browser add-on</a>
                 {" "}to prevent GA4 from collecting your data on any site.
               </li>
               <li>
-                <strong>Do Not Track / Global Privacy Control</strong> — Our site does not serve targeted advertising,
+                <strong>Do Not Track / Global Privacy Control</strong>: Our site does not serve targeted advertising,
                 so there is no ad tracking to opt out of. Analytics data is anonymized and aggregated.
               </li>
             </ul>

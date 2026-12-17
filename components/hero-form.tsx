@@ -1,11 +1,10 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useState } from "react";
 import { usePathname } from "next/navigation";
-import { motion } from "motion/react";
 import { track } from "@vercel/analytics";
 import { coreServices } from "@/lib/data/services";
-import { buttonHover, buttonTap } from "@/lib/motion-variants";
+import { site } from "@/lib/data/site";
 import { AnalyticsEvent } from "@/lib/analytics";
 
 const MAKE_WEBHOOK = "https://hook.us2.make.com/e4ytnr0cmszo7claksslcnwhjaasrmlz";
@@ -13,7 +12,6 @@ const MAKE_WEBHOOK = "https://hook.us2.make.com/e4ytnr0cmszo7claksslcnwhjaasrmlz
 type Status = "idle" | "sending" | "success" | "error";
 
 export function HeroForm() {
-  const formRef = useRef<HTMLFormElement>(null);
   const [status, setStatus] = useState<Status>("idle");
   const pathname = usePathname();
   const page = pathname === "/" ? "home" : "contact";
@@ -60,55 +58,65 @@ export function HeroForm() {
 
   if (status === "success") {
     return (
-      <div style={{ padding: "24px 0", textAlign: "center" }}>
-        <p style={{ fontSize: "18px", fontWeight: 800, color: "#fff", margin: "0 0 8px" }}>
-          Request received.
-        </p>
-        <p style={{ color: "rgba(255,255,255,0.5)", fontSize: "13px", margin: 0 }}>
-          A CirroFlow advisor will follow up within one business day.
-        </p>
+      <div role="status">
+        <h2 className="lead-form-title">Thank you. Your request was sent.</h2>
+        <p className="lead-form-sub">Expect a reply within one business day. For anything urgent, call {site.phone}.</p>
       </div>
     );
   }
 
   return (
-    <>
-      <h3 className="hfc-title">Get your free assessment</h3>
-      <p className="hfc-sub">No commitment. We&apos;ll map what your business needs and hand you a written plan.</p>
-      <form id="hero-form" className="hfc-form" ref={formRef} onSubmit={handleSubmit}>
-        <div className="hfc-row">
-          <input type="text" name="name" placeholder="Your name" required />
-          <input type="text" name="company" placeholder="Company" />
-        </div>
-        <input type="email" name="email" placeholder="Email address" required />
-        <input type="tel" name="phone" placeholder="Phone number" />
-        <div>
-          <p className="hfc-label">Services you&apos;re interested in</p>
-          <div className="hfc-chips">
-            {coreServices.map((service) => (
-              <label className="hfc-chip" key={service.slug}>
-                <input type="checkbox" name="services" value={service.name} />
-                {service.name}
-              </label>
-            ))}
-            <label className="hfc-chip">
-              <input type="checkbox" name="services" value="Not sure" />
-              Not sure yet
+    <form id="hero-form" className="lead-form" onSubmit={handleSubmit}>
+      <div>
+        <h2 className="lead-form-title">Request a free audit</h2>
+        <p className="lead-form-sub" style={{ marginBottom: 0 }}>
+          Share a few details about your business to receive a written plan.
+        </p>
+      </div>
+      <div className="lead-form-row">
+        <label className="field">
+          Your name
+          <input type="text" name="name" autoComplete="name" required />
+        </label>
+        <label className="field">
+          Business name
+          <input type="text" name="company" autoComplete="organization" />
+        </label>
+      </div>
+      <div className="lead-form-row">
+        <label className="field">
+          Email
+          <input type="email" name="email" autoComplete="email" required />
+        </label>
+        <label className="field">
+          Phone
+          <input type="tel" name="phone" autoComplete="tel" />
+        </label>
+      </div>
+      <fieldset>
+        <legend>What do you need help with?</legend>
+        <div className="lead-chips">
+          {[...coreServices.map((service) => service.name), "Not sure yet"].map((name) => (
+            <label className="lead-chip" key={name}>
+              <input type="checkbox" name="services" value={name === "Not sure yet" ? "Not sure" : name} />
+              {name}
             </label>
-          </div>
+          ))}
         </div>
-        <textarea name="message" placeholder="What are you looking to improve?" rows={2}></textarea>
-        <motion.button
-          type="submit"
-          className="hfc-btn"
-          disabled={status === "sending"}
-          whileHover={status === "sending" ? undefined : buttonHover}
-          whileTap={status === "sending" ? undefined : buttonTap}
-        >
-          {status === "sending" ? "Sending..." : "Get My Free Assessment →"}
-        </motion.button>
-        <p className="hfc-note">No spam. No commitment. Just a clear picture.</p>
-      </form>
-    </>
+      </fieldset>
+      <label className="field">
+        Anything else to add?
+        <textarea name="message" rows={3} />
+      </label>
+      {status === "error" && (
+        <p className="lead-form-error" role="alert">
+          That didn&apos;t go through. Please try again, or call {site.phone}.
+        </p>
+      )}
+      <button type="submit" className="btn-solid" disabled={status === "sending"}>
+        {status === "sending" ? "Sending..." : "Send request"}
+      </button>
+      <p className="lead-form-note">No spam and no commitment.</p>
+    </form>
   );
 }

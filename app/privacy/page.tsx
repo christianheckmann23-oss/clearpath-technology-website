@@ -59,17 +59,17 @@ export default function PrivacyPage() {
             <h2>4. How We Share Your Information</h2>
             <p>We do not sell, rent, or trade your personal information to third parties. We share data only with service providers that help us operate our business, and only to the extent necessary:</p>
             <ul>
-              <li><strong>Make.com</strong> — Our workflow automation platform processes form submissions and routes your inquiry to our team.</li>
-              <li><strong>Vercel</strong> — Our website is hosted on Vercel&apos;s edge network, which may log request metadata (IP address, headers) for security and performance purposes.</li>
-              <li><strong>Google Analytics 4</strong> — Used on some client engagements and our own site to understand visitor behavior. Google Analytics collects anonymized usage data. You can opt out via Google&apos;s opt-out tool.</li>
-              <li><strong>Google Business Profile</strong> — If you contact us through Google Search or Google Maps, your message is handled through Google&apos;s platform under their privacy policy.</li>
+              <li><strong>Make.com</strong>: Our workflow automation platform processes form submissions and routes your inquiry to our team.</li>
+              <li><strong>Vercel</strong>: Our website is hosted on Vercel&apos;s edge network, which may log request metadata (IP address, headers) for security and performance purposes.</li>
+              <li><strong>Google Analytics 4</strong>: Used on some client engagements and our own site to understand visitor behavior. Google Analytics collects anonymized usage data. You can opt out via Google&apos;s opt-out tool.</li>
+              <li><strong>Google Business Profile</strong>: If you contact us through Google Search or Google Maps, your message is handled through Google&apos;s platform under their privacy policy.</li>
             </ul>
             <p>We may also disclose your information if required by law, court order, or to protect the rights, safety, or property of CirroFlow, our clients, or the public.</p>
 
             <h2>5. Cookies and Tracking</h2>
             <ul>
-              <li><strong>Essential cookies</strong> — Required for the website to function correctly. These cannot be disabled.</li>
-              <li><strong>Analytics cookies</strong> — Set by Vercel Analytics or Google Analytics to track page views and events. These are anonymous and aggregated.</li>
+              <li><strong>Essential cookies</strong>: Required for the website to function correctly. These cannot be disabled.</li>
+              <li><strong>Analytics cookies</strong>: Set by Vercel Analytics or Google Analytics to track page views and events. These are anonymous and aggregated.</li>
             </ul>
             <p>You can control non-essential cookies through your browser settings. Disabling analytics cookies will not affect your ability to use the site. For a full list of the cookies we use and how to opt out, see our <a href="/cookies">Cookie Policy</a>.</p>
 

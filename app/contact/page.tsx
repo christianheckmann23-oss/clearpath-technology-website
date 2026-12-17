@@ -1,15 +1,15 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { SiteNav } from "@/components/site-nav";
 import { SiteFooter } from "@/components/site-footer";
 import { HeroForm } from "@/components/hero-form";
-import { PageHero } from "@/components/page-hero";
 import { TrackedLink } from "@/components/ui/tracked-link";
 import { site } from "@/lib/data/site";
 import { AnalyticsEvent } from "@/lib/analytics";
 
 export const metadata: Metadata = {
   title: "Contact | CirroFlow Technologies",
-  description: "Schedule a free 30-minute assessment with CirroFlow Technologies — no commitment, no sales pressure.",
+  description: "Contact CirroFlow Technologies in Amherst, Ohio. Free website audit, no commitment.",
 };
 
 export default function ContactPage() {
@@ -17,20 +17,15 @@ export default function ContactPage() {
     <>
       <SiteNav />
       <main id="main-content">
-        <PageHero
-          eyebrow="Contact"
-          title={<>Let&apos;s talk about what your business <em>actually needs</em>.</>}
-          lede="Fill out the form or call us directly. We'll map your current setup and hand you a written plan — no commitment."
-        />
         <section className="contact-section">
-          <div className="container">
-            <div className="contact-grid">
-              <div className="contact-info">
-                <p>
-                  Most calls take 30 minutes. We&apos;ll ask about your current website, how leads reach you today,
-                  and what&apos;s actually costing you business — then tell you honestly which package (if any)
-                  makes sense.
-                </p>
+          <div className="container contact-grid">
+            <div className="contact-info">
+              <h1>Contact CirroFlow</h1>
+              <p>
+                Call, email, or fill out the form. A first call takes about 30 minutes and covers your current website,
+                how leads reach you today, and which plan fits, if any.
+              </p>
+              <div className="contact-info-rows">
                 <div className="contact-info-row">
                   <span>Phone</span>
                   <TrackedLink
@@ -40,6 +35,10 @@ export default function ContactPage() {
                   >
                     {site.phone}
                   </TrackedLink>
+                </div>
+                <div className="contact-info-row">
+                  <span>Based in</span>
+                  <strong>{site.city}, Ohio</strong>
                 </div>
                 <div className="contact-info-row">
                   <span>Email</span>
@@ -52,9 +51,18 @@ export default function ContactPage() {
                   </TrackedLink>
                 </div>
               </div>
-              <div className="contact-form-card">
-                <HeroForm />
+              <div className="contact-photo">
+                <Image
+                  src="/assets/photos/meeting-table.jpg"
+                  alt="Two people meeting over coffee with notes and a tablet"
+                  fill
+                  priority
+                  sizes="(max-width: 900px) 100vw, 640px"
+                />
               </div>
+            </div>
+            <div className="contact-form-card">
+              <HeroForm />
             </div>
           </div>
         </section>

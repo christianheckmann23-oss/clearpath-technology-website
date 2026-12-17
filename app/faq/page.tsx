@@ -8,7 +8,7 @@ import { FAQS } from "@/lib/data/faqs";
 
 export const metadata: Metadata = {
   title: "FAQ | CirroFlow Technologies",
-  description: "Common questions about our packages, pricing, timelines, and how AI Search Optimization differs from traditional SEO.",
+  description: "Common questions about packages, pricing, timelines, and how AI Search Optimization differs from traditional SEO.",
 };
 
 const faqLdJson = {
@@ -28,9 +28,13 @@ export default function FaqPage() {
       <SiteNav />
       <main id="main-content">
         <PageHero
-          eyebrow="FAQ"
-          title={<>Common questions, <em>answered plainly</em>.</>}
-          lede="If you don't see your question here, just ask — it's the first thing we'll cover in a free assessment."
+          title={"Frequently asked questions"}
+          lede="For anything not covered here, call or send a message."
+          photo={{
+            src: "/assets/photos/cafe-laptop.jpg",
+            alt: "Smiling woman using a laptop in a cafe",
+            position: "60% 60%",
+          }}
         />
         <FaqAccordion />
         <CtaSection />

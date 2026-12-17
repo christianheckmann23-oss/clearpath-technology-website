@@ -1,72 +1,32 @@
-"use client";
-
-import { useRef, type ReactNode } from "react";
-import { motion, useScroll, useTransform, useReducedMotion } from "motion/react";
-import { WordReveal, ParallaxFloat } from "@/components/ui/motion-primitives";
-import { SPRING_SOFT } from "@/lib/motion-variants";
+import type { ComponentProps, ReactNode } from "react";
+import { CloudPhoto } from "@/components/cloud-photo";
 
 interface PageHeroProps {
-  eyebrow: string;
+  eyebrow?: string;
   title: ReactNode;
   lede?: ReactNode;
+  /** Device mockup or similar, shown beside the text */
   visual?: ReactNode;
+  /** Full-bleed photo, shown beside the text */
+  photo?: ComponentProps<typeof CloudPhoto>;
   children?: ReactNode;
 }
 
-/**
- * Shared dark hero band for inner pages — word-staggered H1, a light
- * scroll-exit fade, and a floating visual, all sharing the site's spring
- * physics. Deliberately kept to ONE scroll-linked transform (fade only,
- * no chained y + pointer-glow springs): layering scroll springs, pointer
- * tracking, and 3D tilt on the same element read as janky rather than
- * premium, so this stays restrained. Ends in the "clear path" divider.
- */
-export function PageHero({ eyebrow, title, lede, visual, children }: PageHeroProps) {
-  const ref = useRef<HTMLElement>(null);
-  const reduce = useReducedMotion();
-
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
-  const copyOpacity = useTransform(scrollYProgress, [0, 0.9], [1, 0.4]);
-
+/** Opening band for inner pages. */
+export function PageHero({ eyebrow, title, lede, visual, photo, children }: PageHeroProps) {
+  const variant = visual ? " page-hero-split" : photo ? " has-cloud-photo" : "";
   return (
-    <section ref={ref} className={`page-hero${visual ? " page-hero-split" : ""}`}>
-      <div className="page-hero-glow" aria-hidden="true" />
+    <section className={`page-hero${variant}`}>
       <div className="container page-hero-inner">
-        <motion.div className="page-hero-copy" style={reduce ? undefined : { opacity: copyOpacity }}>
-          <motion.span
-            className="eyebrow"
-            initial={reduce ? false : { opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={SPRING_SOFT}
-          >
-            {eyebrow}
-          </motion.span>
-          <h1>
-            <WordReveal>{title}</WordReveal>
-          </h1>
-          {lede && (
-            <motion.p
-              initial={reduce ? false : { opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ ...SPRING_SOFT, delay: 0.25 }}
-            >
-              {lede}
-            </motion.p>
-          )}
+        <div className="page-hero-text">
+          {eyebrow && <span className="eyebrow">{eyebrow}</span>}
+          <h1>{title}</h1>
+          {lede && <p>{lede}</p>}
           {children}
-        </motion.div>
-        {visual && (
-          <motion.div
-            className="page-hero-visual"
-            initial={reduce ? false : { opacity: 0, y: 32 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ ...SPRING_SOFT, delay: 0.2 }}
-          >
-            <ParallaxFloat distance={-20}>{visual}</ParallaxFloat>
-          </motion.div>
-        )}
+        </div>
+        {visual && <div>{visual}</div>}
       </div>
-      <div className="page-hero-divider" aria-hidden="true" />
+      {photo && <CloudPhoto {...photo} priority />}
     </section>
   );
 }
