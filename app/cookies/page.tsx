@@ -18,7 +18,7 @@ export default function CookiesPage() {
         <section className="legal-section">
           <div className="container">
           <div className="legal-body">
-            <p className="legal-meta">{site.legalName} &nbsp;|&nbsp; Effective date: July 5, 2026 &nbsp;|&nbsp; Last updated: July 5, 2026</p>
+            <p className="legal-meta">{site.legalName} &nbsp;|&nbsp; Effective date: July 5, 2026 &nbsp;|&nbsp; Last updated: December 22, 2026</p>
 
             <h2>1. What Are Cookies</h2>
             <p>
@@ -39,10 +39,10 @@ export default function CookiesPage() {
                 routes traffic correctly. Required for the site to function and cannot be disabled.
               </li>
               <li>
-                <strong>Analytics cookies</strong>: Set by Vercel Analytics or Google Analytics 4 (cookies such as{" "}
+                <strong>Analytics cookies</strong>: Set by Google Analytics 4 (cookies such as{" "}
                 <code>_ga</code> and <code>_ga_*</code>) to count visits, page views, and conversion events so we can
-                improve the site. Data is aggregated and does not identify you personally. Retained for up to 24
-                months.
+                improve the site. They hold a random
+                identifier that distinguishes your browser, not your name or contact details, and last up to 24 months.
               </li>
               <li>
                 <strong>Performance cookies</strong>: Used by Vercel&apos;s edge network to monitor uptime, route
@@ -54,7 +54,7 @@ export default function CookiesPage() {
             <p>The analytics and performance cookies above are set by third parties on our behalf:</p>
             <ul>
               <li>
-                <strong>Google Analytics 4</strong>: usage analytics. See{" "}
+                <strong>Google Analytics 4</strong>: usage analytics, loaded directly and through Google Tag Manager. See{" "}
                 <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google&apos;s Privacy Policy</a>.
               </li>
               <li>
@@ -80,7 +80,8 @@ export default function CookiesPage() {
               </li>
               <li>
                 <strong>Do Not Track / Global Privacy Control</strong>: Our site does not serve targeted advertising,
-                so there is no ad tracking to opt out of. Analytics data is anonymized and aggregated.
+                so there is no ad tracking to opt out of. To opt out of analytics, use the browser settings or Google add-on
+                above.
               </li>
             </ul>
 
