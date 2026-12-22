@@ -102,8 +102,6 @@ const ldJson = {
   ],
 };
 
-const gaId = process.env.NEXT_PUBLIC_GA_ID;
-
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -120,7 +118,7 @@ export default function RootLayout({
         <HolidayBanner />
         {children}
         <Analytics />
-        {gaId && <GoogleAnalytics gaId={gaId} />}
+        {process.env.NODE_ENV === "production" && <GoogleAnalytics gaId={site.gaId} />}
       </body>
     </html>
   );

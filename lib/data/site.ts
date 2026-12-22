@@ -11,5 +11,7 @@ export const site = {
   counties: ["Lorain", "Cuyahoga", "Medina", "Erie", "Huron", "Ashland", "Summit", "Lake"],
   /** Opens Google Maps zoomed to show all of the counties above. */
   mapHref: "https://www.google.com/maps/@?api=1&map_action=map&center=41.3%2C-82.0&zoom=9",
+  /** Google Analytics 4 measurement ID (public, not a secret). */
+  gaId: "G-33TN7NV924",
   facebook: "https://www.facebook.com/profile.php?id=61591804792398",
 };
