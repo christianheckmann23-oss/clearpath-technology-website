@@ -3,6 +3,7 @@ import { Analytics } from "@vercel/analytics/next";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import { Figtree, Gabarito } from "next/font/google";
 import { HolidayBanner } from "@/components/holiday";
+import { PhoneTapTracking } from "@/components/phone-tap-tracking";
 import { holidayScript } from "@/lib/data/holiday";
 import { site } from "@/lib/data/site";
 import "./globals.css";
@@ -120,7 +121,12 @@ export default function RootLayout({
         <HolidayBanner />
         {children}
         <Analytics />
-        {gaId && <GoogleAnalytics gaId={gaId} />}
+        {gaId && (
+          <>
+            <GoogleAnalytics gaId={gaId} />
+            <PhoneTapTracking />
+          </>
+        )}
       </body>
     </html>
   );
