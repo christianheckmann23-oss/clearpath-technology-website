@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Analytics } from "@vercel/analytics/next";
-import { GoogleAnalytics } from "@next/third-parties/google";
+import { GoogleAnalytics, GoogleTagManager } from "@next/third-parties/google";
 import { Figtree, Gabarito } from "next/font/google";
 import { HolidayBanner } from "@/components/holiday";
 import { holidayScript } from "@/lib/data/holiday";
@@ -118,7 +118,12 @@ export default function RootLayout({
         <HolidayBanner />
         {children}
         <Analytics />
-        {process.env.NODE_ENV === "production" && <GoogleAnalytics gaId={site.gaId} />}
+        {process.env.NODE_ENV === "production" && (
+          <>
+            <GoogleTagManager gtmId={site.gtmId} />
+            <GoogleAnalytics gaId={site.gaId} />
+          </>
+        )}
       </body>
     </html>
   );
