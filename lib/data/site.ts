@@ -13,8 +13,8 @@ export const site = {
   mapHref: "https://www.google.com/maps/@?api=1&map_action=map&center=41.3%2C-82.0&zoom=9",
   /** Google Analytics 4 measurement ID (public, not a secret). */
   gaId: "G-33TN7NV924",
-  /** Google Tag Manager container. GA4 is loaded directly via gaId, so do not
-      also add a Google tag for that ID in the container: visits would double-count. */
+  /** Google Tag Manager container. It also targets gaId; Google's scripts
+      share that destination, so loading both sends each hit once. */
   gtmId: "GTM-56MRBNTX",
   facebook: "https://www.facebook.com/profile.php?id=61591804792398",
 };
