@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Analytics } from "@vercel/analytics/next";
-import { GoogleAnalytics } from "@next/third-parties/google";
+import { GoogleAnalytics, GoogleTagManager } from "@next/third-parties/google";
 import { Figtree, Gabarito } from "next/font/google";
 import { HolidayBanner } from "@/components/holiday";
 import { holidayScript } from "@/lib/data/holiday";
@@ -102,8 +102,6 @@ const ldJson = {
   ],
 };
 
-const gaId = process.env.NEXT_PUBLIC_GA_ID;
-
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -120,7 +118,12 @@ export default function RootLayout({
         <HolidayBanner />
         {children}
         <Analytics />
-        {gaId && <GoogleAnalytics gaId={gaId} />}
+        {process.env.NODE_ENV === "production" && (
+          <>
+            <GoogleTagManager gtmId={site.gtmId} />
+            <GoogleAnalytics gaId={site.gaId} />
+          </>
+        )}
       </body>
     </html>
   );

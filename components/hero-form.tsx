@@ -2,10 +2,10 @@
 
 import { useState } from "react";
 import { usePathname } from "next/navigation";
-import { track } from "@vercel/analytics";
 import { coreServices } from "@/lib/data/services";
 import { site } from "@/lib/data/site";
 import { AnalyticsEvent } from "@/lib/analytics";
+import { trackEvent } from "@/lib/track-event";
 
 const MAKE_WEBHOOK = "https://hook.us2.make.com/e4ytnr0cmszo7claksslcnwhjaasrmlz";
 
@@ -42,7 +42,7 @@ export function HeroForm() {
         body: JSON.stringify(data),
       });
       if (!res.ok) throw new Error();
-      track(AnalyticsEvent.LeadFormSubmit, {
+      trackEvent(AnalyticsEvent.LeadFormSubmit, {
         page,
         servicesCount: services.length,
         hasCompany: data.company.length > 0,
@@ -51,7 +51,7 @@ export function HeroForm() {
       });
       setStatus("success");
     } catch {
-      track(AnalyticsEvent.LeadFormError, { page });
+      trackEvent(AnalyticsEvent.LeadFormError, { page });
       setStatus("error");
     }
   }
