@@ -6,6 +6,7 @@ import { HolidayBanner } from "@/components/holiday";
 import { PhoneTapTracking } from "@/components/phone-tap-tracking";
 import { holidayScript } from "@/lib/data/holiday";
 import { site } from "@/lib/data/site";
+import { baseOpenGraph, baseTwitter, ownUrl } from "@/lib/data/social";
 import "./globals.css";
 
 const gabarito = Gabarito({ subsets: ["latin"], variable: "--font-gabarito", display: "swap" });
@@ -19,34 +20,15 @@ export const metadata: Metadata = {
   robots: "index, follow, max-image-preview:large",
   authors: [{ name: site.legalName }],
   alternates: {
-    canonical: site.url,
+    canonical: ownUrl,
   },
   icons: {
     icon: [{ url: "/assets/cirroflow-icon.png", type: "image/png", sizes: "512x512" }],
     apple: [{ url: "/assets/cirroflow-icon.png" }],
   },
   manifest: "/site.webmanifest",
-  openGraph: {
-    type: "website",
-    siteName: site.name,
-    title: "Web design and marketing, made in Amherst, Ohio | CirroFlow",
-    description:
-      "Websites, SEO, and call answering for local businesses in Amherst and Lorain County. Plans from $199 setup and $20/mo, no contracts.",
-    url: site.url,
-    images: [
-      {
-        url: `${site.url}/assets/cirroflow-og.png`,
-        width: 1200,
-        height: 630,
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Web design and marketing, made in Amherst, Ohio | CirroFlow",
-    description: "Websites, SEO, and call answering for local businesses in Amherst and Lorain County. Plans from $199 setup and $20/mo, no contracts.",
-    images: [`${site.url}/assets/cirroflow-og.png`],
-  },
+  openGraph: baseOpenGraph,
+  twitter: baseTwitter,
   other: {
     "theme-color": "#0045D7",
   },
